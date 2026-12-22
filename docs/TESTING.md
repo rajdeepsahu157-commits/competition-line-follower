@@ -12,7 +12,7 @@ Run `make check`. The portable native unit tests exercise:
 - Simplified second-order steering model: filtered PD reduces synthetic overshoot from 0.688 to 0.569 normalized units with the modeled dynamics; this is NOT measured performance.
 - Mock firmware integration: motor disabled boot, calibration persistence, centered start, serial stop, scheduling fault, button stop and held-button behavior.
 
-GitHub Actions will run both native and PlatformIO firmware jobs when published. The native hardware fake only verifies glue logic using the declared APIs, not real ADC/PWM timing or the true Arduino toolchain. The development environment had a native compiler but not the ESP32 toolchain; firmware compilation has **not** been verified locally.
+[GitHub Actions run 51139310769](https://github.com/rajdeepsahu157-commits/competition-line-follower/actions/runs/51139310769) passed the native tests and the PlatformIO build for the classic ESP32. Real ADC and PWM timing, traction and cornering still need physical testing.
 
 ## Hardware acceptance plan (not yet performed)
 

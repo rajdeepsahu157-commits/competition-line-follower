@@ -2,7 +2,7 @@
 
 This C++ firmware uses PID steering to follow black or white lines with a **classic ESP32 DevKit**, a **5-channel IR sensor array** and a **TB6612FNG motor driver** driving two brushed DC motors. It runs without wheel encoders. Analog sensors are the default. For a digital-only array, set `DIGITAL_SENSOR=true` in `include/config.hpp` before building.
 
-The firmware includes adaptive speed control, derivative filtering to reduce overshoot, and timed recovery when the robot loses the line. **Physical track testing and ESP32 build verification are still required.**
+The firmware includes adaptive speed control, derivative filtering to reduce overshoot, and timed recovery when the robot loses the line. **Physical track testing and PID tuning are still required.**
 
 ## Features
 
@@ -106,7 +106,7 @@ On Linux/macOS or Windows using WSL/MinGW with make and a C++11 compiler:
 make check
 ```
 
-The core tests and mock firmware integration were executed in development. The mock adapter does not simulate electrical behavior; the real ESP32 build and physical testing remain required. GitHub Actions includes a separate actual firmware build job.
+[GitHub Actions](https://github.com/rajdeepsahu157-commits/competition-line-follower/actions/runs/51139310769) passed the native tests and compiled the firmware for `esp32dev`. Verify wiring, motor direction and sensor readings on your robot before driving.
 
 ## Safety and limitations
 
